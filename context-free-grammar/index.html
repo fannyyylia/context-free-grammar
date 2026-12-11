@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Context Free Grammar — Formal Language and Automata Theory</title>
+  <meta name="description" content="Website edukasi Context Free Grammar (CFG): pengertian, cara kerja aturan produksi, contoh derivasi, Pushdown Automata, hubungan CFG dan PDA, serta penerapannya.">
+  <meta name="theme-color" content="#292D78">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke materi</a>
+
+  <!-- =========================================================
+       1. NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a href="#home" class="nav__logo" aria-label="CFG — kembali ke awal halaman">
+        <span class="nav__logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 16h10m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="16" r="2" fill="currentColor"/></svg>
+        </span>
+        <span class="nav__logo-text">CFG</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#introduction">Introduction</a></li>
+          <li><a class="nav__link" href="#concepts">Core Concepts</a></li>
+          <li><a class="nav__link" href="#examples">Examples</a></li>
+          <li><a class="nav__link" href="#machine">Machine Logic</a></li>
+          <li><a class="nav__link" href="#applications">Applications</a></li>
+        </ul>
+        <a class="btn btn--nav" href="#introduction">Start Reading
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--light">Formal Language and Automata Theory</p>
+          <h1 class="hero__title" id="hero-title">Context Free <span>Grammar</span></h1>
+          <p class="hero__lead">Understanding how formal languages are formed through production rules and recognized by computational machines.</p>
+          <dl class="hero__meta">
+            <div><dt>Grammar</dt><dd>Membentuk bahasa</dd></div>
+            <div><dt>Automata</dt><dd>Mengenali bahasa</dd></div>
+            <div><dt>Language</dt><dd>L = { a<sup>n</sup>b<sup>n</sup> | n ≥ 1 }</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__panel hero__panel--main">
+            <div class="hero__rules">
+              <span class="hero__rule"><b class="nt">S</b><i>→</i><span class="t">a</span><b class="nt">S</b><span class="t">b</span></span>
+              <span class="hero__rule"><b class="nt">S</b><i>→</i><span class="t">a</span><span class="t">b</span></span>
+            </div>
+            <svg class="hero__tree" viewBox="0 0 320 290" role="presentation">
+              <defs>
+                <marker id="hero-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#48539A"/></marker>
+              </defs>
+              <g class="tree-edges" stroke="#48539A" stroke-width="1.6" fill="none">
+                <path d="M160 58 L74 112" marker-end="url(#hero-arrow)"/>
+                <path d="M160 58 L160 108" marker-end="url(#hero-arrow)"/>
+                <path d="M160 58 L246 112" marker-end="url(#hero-arrow)"/>
+                <path d="M160 146 L114 198" marker-end="url(#hero-arrow)"/>
+                <path d="M160 146 L206 198" marker-end="url(#hero-arrow)"/>
+              </g>
+              <g class="tree-drops" stroke="#48539A" stroke-width="1" stroke-dasharray="3 4" opacity=".55">
+                <path d="M70 146 V250"/><path d="M110 232 V250"/><path d="M210 232 V250"/><path d="M250 146 V250"/>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="20" text-anchor="middle">
+                <circle cx="160" cy="40" r="20" fill="#292D78"/><text x="160" y="47" fill="#fff" font-weight="700">S</text>
+                <circle cx="160" cy="128" r="20" fill="#292D78"/><text x="160" y="135" fill="#fff" font-weight="700">S</text>
+                <rect x="52" y="110" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="70" y="135" fill="#292D78">a</text>
+                <rect x="232" y="110" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="250" y="135" fill="#292D78">b</text>
+                <rect x="92" y="196" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="110" y="221" fill="#292D78">a</text>
+                <rect x="192" y="196" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="210" y="221" fill="#292D78">b</text>
+              </g>
+              <line x1="40" y1="250" x2="280" y2="250" stroke="#292D78" stroke-width="1.4"/>
+              <text x="160" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="10" fill="#292D78" font-weight="600">aabb</text>
+            </svg>
+            <span class="hero__panel-tag">derivation tree</span>
+          </div>
+
+          <div class="hero__panel hero__panel--stack">
+            <span class="hero__panel-tag hero__panel-tag--light">stack · LIFO</span>
+            <div class="mini-stack">
+              <span class="mini-stack__cell mini-stack__cell--top">X</span>
+              <span class="mini-stack__cell">X</span>
+              <span class="mini-stack__cell mini-stack__cell--base">Z</span>
+            </div>
+            <span class="mini-stack__ops"><span>push ↓</span><span>pop ↑</span></span>
+          </div>
+
+          <span class="float-sym float-sym--1">a</span>
+          <span class="float-sym float-sym--2">b</span>
+          <span class="float-sym float-sym--3">A → α</span>
+          <span class="float-sym float-sym--4">⇒</span>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#introduction" aria-label="Gulir ke bagian Introduction">
+        <span>Scroll</span><span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         3. INTRODUCTION SECTION
+         ========================================================= -->
+    <section class="section intro" id="introduction" aria-labelledby="intro-title">
+      <div class="container intro__grid">
+        <div class="intro__head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Introduction</p>
+          <h2 class="section-title" id="intro-title">Understanding the Language</h2>
+          <div class="doc-title">
+            <p class="doc-title__main">Context Free Grammar Language (CFG)</p>
+            <p class="doc-title__sub">Pengertian, Klasifikasi, Cara Kerja, Contoh, dan Penerapannya</p>
+          </div>
+        </div>
+
+        <div class="intro__body reveal">
+          <h3 class="intro__label">Pendahuluan</h3>
+          <p class="lead-para">Dalam ilmu komputer, bahasa tidak hanya dipahami sebagai alat komunikasi antarmanusia. Bahasa juga menjadi bagian penting dalam proses komputasi, terutama ketika komputer harus memahami struktur perintah, ekspresi, maupun instruksi yang diberikan oleh pengguna. Agar komputer dapat mengenali susunan simbol secara teratur, diperlukan aturan yang menjelaskan bagaimana suatu rangkaian simbol dibentuk. Aturan tersebut dipelajari dalam bidang Teori Bahasa Formal dan Automata.</p>
+          <p>Salah satu konsep penting dalam bidang ini adalah Context Free Grammar (CFG). CFG merupakan sistem aturan yang digunakan untuk membentuk suatu bahasa formal melalui proses penggantian simbol. Konsep ini membantu menjelaskan bagaimana susunan simbol dapat menghasilkan pola tertentu, termasuk struktur yang memiliki hubungan atau pengulangan. CFG juga menjadi dasar dalam memahami proses penyusunan bahasa pemrograman dan cara komputer mengenali struktur suatu program.</p>
+        </div>
+
+        <ol class="intro__map reveal" aria-label="Alur pembahasan">
+          <li><span>01</span>Pengertian CFG</li>
+          <li><span>02</span>Pentingnya CFG</li>
+          <li><span>03</span>Cara kerja CFG</li>
+          <li><span>04</span>Contoh CFG</li>
+          <li><span>05</span>Pushdown Automata</li>
+          <li><span>06</span>Hubungan CFG &amp; PDA</li>
+          <li><span>07</span>Pemanfaatan</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CORE CONCEPTS SECTION
+         ========================================================= -->
+    <section class="section concepts" id="concepts" aria-labelledby="concepts-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">02</span> Core Concepts</p>
+            <h2 class="section-title" id="concepts-title">The Core Concepts</h2>
+          </div>
+          <p class="section-head__note">Tiga pertanyaan dasar untuk memahami CFG: apa itu, mengapa penting, dan bagaimana cara kerjanya. Pilih kartu untuk membaca penjelasan lengkapnya.</p>
+        </div>
+
+        <div class="concept-cards">
+          <article class="card concept-card reveal">
+            <span class="concept-card__index">01</span>
+            <div class="concept-card__glyph" aria-hidden="true">G = (V, T, P, S)</div>
+            <h3 class="concept-card__title">What is CFG?</h3>
+            <p>Sistem formal untuk mendefinisikan dan membentuk bahasa berdasarkan aturan produksi, tersusun atas empat komponen: non-terminal, terminal, production rules, dan start symbol.</p>
+            <a class="text-link" href="#what-is-cfg">Baca penjelasan lengkap <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card concept-card reveal">
+            <span class="concept-card__index">02</span>
+            <div class="concept-card__glyph" aria-hidden="true">( a + b ) × c</div>
+            <h3 class="concept-card__title">Why CFG Matters</h3>
+            <p>CFG mampu menggambarkan struktur bahasa bertingkat, seperti tanda kurung, ekspresi matematika, dan sintaks bahasa pemrograman, sehingga menjadi salah satu dasar pembuatan compiler.</p>
+            <a class="text-link" href="#why-cfg">Baca penjelasan lengkap <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card concept-card reveal">
+            <span class="concept-card__index">03</span>
+            <div class="concept-card__glyph" aria-hidden="true">S ⇒ … ⇒ w</div>
+            <h3 class="concept-card__title">How CFG Works</h3>
+            <p>Bahasa dibentuk dengan mengganti non-terminal menggunakan aturan produksi, dimulai dari start symbol, hingga diperoleh rangkaian yang seluruhnya terdiri dari simbol terminal.</p>
+            <a class="text-link" href="#production-rules">Baca penjelasan lengkap <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <!-- 1. What Is Context Free Grammar? -->
+        <article class="topic" id="what-is-cfg" aria-labelledby="what-title">
+          <div class="topic__head reveal">
+            <span class="topic__num">1</span>
+            <h3 class="topic__title" id="what-title">What Is Context Free Grammar?</h3>
+          </div>
+          <div class="topic__body">
+            <div class="prose reveal">
+              <p>Context Free Grammar atau CFG adalah suatu sistem formal yang digunakan untuk mendefinisikan dan membentuk bahasa berdasarkan sekumpulan aturan produksi. Disebut <em>context free</em> karena sebuah simbol non-terminal dapat diganti berdasarkan aturan produksinya tanpa bergantung pada simbol yang berada di sebelah kiri maupun kanannya.</p>
+              <p>Dalam CFG, terdapat empat komponen utama, yaitu:</p>
+            </div>
+
+            <ol class="component-grid">
+              <li class="card component reveal">
+                <span class="component__sym component__sym--nt" aria-hidden="true">S, A</span>
+                <span class="component__num">01</span>
+                <h4 class="component__title">Non-terminal</h4>
+                <p>Yaitu simbol yang masih dapat dikembangkan atau diganti menggunakan aturan produksi. Simbol ini biasanya digunakan untuk mewakili suatu struktur atau kelompok pola.</p>
+              </li>
+              <li class="card component reveal">
+                <span class="component__sym component__sym--t" aria-hidden="true">a, b</span>
+                <span class="component__num">02</span>
+                <h4 class="component__title">Terminal</h4>
+                <p>Yaitu simbol akhir yang tidak dapat dikembangkan lagi. Terminal merupakan bagian dari rangkaian akhir yang dihasilkan oleh grammar.</p>
+              </li>
+              <li class="card component reveal">
+                <span class="component__sym component__sym--rule" aria-hidden="true">A → α</span>
+                <span class="component__num">03</span>
+                <h4 class="component__title">Production Rules</h4>
+                <p>Yaitu aturan yang menentukan bagaimana sebuah non-terminal dapat diganti menjadi rangkaian terminal maupun non-terminal lainnya.</p>
+              </li>
+              <li class="card component reveal">
+                <span class="component__sym component__sym--start" aria-hidden="true">▸ S</span>
+                <span class="component__num">04</span>
+                <h4 class="component__title">Start Symbol</h4>
+                <p>Yaitu simbol awal yang digunakan untuk memulai proses pembentukan suatu rangkaian bahasa.</p>
+              </li>
+            </ol>
+
+            <div class="prose reveal">
+              <p>Keempat komponen tersebut bekerja bersama untuk menghasilkan rangkaian simbol yang termasuk dalam bahasa yang didefinisikan oleh CFG. Dengan adanya aturan produksi, suatu bahasa dapat memiliki struktur yang teratur dan dapat dijelaskan secara matematis.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Why Is Context Free Grammar Important? -->
+        <article class="topic topic--why" id="why-cfg" aria-labelledby="why-title">
+          <div class="topic__head reveal">
+            <span class="topic__num">2</span>
+            <h3 class="topic__title" id="why-title">Why Is Context Free Grammar Important?</h3>
+          </div>
+          <div class="why-grid">
+            <div class="prose reveal">
+              <p>CFG memiliki peran penting dalam ilmu komputer karena mampu menggambarkan struktur bahasa yang lebih kompleks dibandingkan pola bahasa sederhana. Banyak bentuk bahasa dan ekspresi memiliki susunan bertingkat, seperti operasi matematika, tanda kurung, serta struktur perintah dalam bahasa pemrograman.</p>
+              <p>Sebagai contoh, ekspresi matematika seperti <code class="sym">(a + b) × c</code> memiliki struktur yang tidak hanya berupa urutan simbol. Terdapat bagian yang dikelompokkan menggunakan tanda kurung dan harus dipahami sebagai satu kesatuan. CFG dapat digunakan untuk menjelaskan bagaimana struktur seperti ini dibentuk melalui aturan produksi.</p>
+              <p>CFG juga menjadi salah satu dasar dalam proses pembuatan compiler. Sebelum sebuah program diterjemahkan menjadi instruksi yang dapat dijalankan komputer, struktur kode perlu dianalisis terlebih dahulu. CFG membantu mendefinisikan susunan sintaks yang diperbolehkan dalam bahasa pemrograman. Dengan demikian, sistem dapat membedakan struktur program yang sesuai dengan aturan sintaks dan struktur yang tidak sesuai.</p>
+              <p>Selain itu, CFG membantu mahasiswa memahami hubungan antara aturan pembentukan bahasa dan mesin komputasi yang dapat mengenali bahasa tersebut. Pemahaman ini menjadi dasar untuk mempelajari konsep lanjutan dalam Teori Bahasa Formal dan Automata.</p>
+            </div>
+
+            <figure class="card expr-figure reveal">
+              <svg viewBox="0 0 300 250" role="img" aria-labelledby="expr-cap">
+                <title id="expr-cap">Struktur bertingkat ekspresi (a + b) × c</title>
+                <g stroke="#48539A" stroke-width="1.5" fill="none">
+                  <path d="M150 52 L86 104"/><path d="M150 52 L222 104"/>
+                  <path d="M86 140 L44 190"/><path d="M86 140 L128 190"/>
+                </g>
+                <rect x="20" y="168" width="134" height="70" rx="14" fill="none" stroke="#48539A" stroke-dasharray="4 5" opacity=".6"/>
+                <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+                  <circle cx="150" cy="36" r="20" fill="#292D78"/><text x="150" y="43" font-size="20" fill="#fff">×</text>
+                  <circle cx="86" cy="122" r="20" fill="#48539A"/><text x="86" y="129" font-size="20" fill="#fff">+</text>
+                  <rect x="204" y="104" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="222" y="129" font-size="19" fill="#292D78">c</text>
+                  <rect x="26" y="190" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="44" y="215" font-size="19" fill="#292D78">a</text>
+                  <rect x="110" y="190" width="36" height="36" rx="8" fill="#fff" stroke="#48539A"/><text x="128" y="215" font-size="19" fill="#292D78">b</text>
+                </g>
+              </svg>
+              <figcaption><code class="sym">(a + b)</code> dipahami sebagai satu kesatuan terlebih dahulu, baru kemudian dikalikan dengan <code class="sym">c</code>. Struktur bertingkat seperti inilah yang dapat dijelaskan CFG.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PRODUCTION RULES SECTION
+         ========================================================= -->
+    <section class="section rules" id="production-rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="rules__top">
+          <div class="rules__intro reveal">
+            <p class="eyebrow"><span class="eyebrow__num">03</span> How Does Context Free Grammar Work?</p>
+            <h2 class="section-title" id="rules-title">How Language Is Formed</h2>
+            <p>Cara kerja CFG berpusat pada penggunaan aturan produksi untuk mengembangkan simbol awal menjadi rangkaian simbol yang lebih lengkap. Proses ini dimulai dari start symbol, kemudian simbol non-terminal diganti sesuai aturan yang tersedia hingga menghasilkan rangkaian yang hanya terdiri dari simbol terminal.</p>
+            <p>Bentuk umum aturan produksi dalam CFG adalah:</p>
+          </div>
+
+          <figure class="formula reveal" aria-labelledby="formula-cap">
+            <div class="formula__expr" aria-hidden="true">
+              <span class="formula__part formula__part--a">A<small>1</small></span>
+              <span class="formula__part formula__part--arrow">→<small>2</small></span>
+              <span class="formula__part formula__part--alpha">α<small>3</small></span>
+            </div>
+            <figcaption id="formula-cap" class="sr-only">Bentuk umum aturan produksi CFG: A menghasilkan alfa.</figcaption>
+            <ul class="formula__legend">
+              <li><span class="formula__key">1</span><p><strong>A</strong> merupakan satu simbol non-terminal.</p></li>
+              <li><span class="formula__key">2</span><p><strong>Tanda panah</strong> menunjukkan proses penggantian simbol berdasarkan aturan produksi.</p></li>
+              <li><span class="formula__key">3</span><p><strong>α</strong> merupakan rangkaian simbol yang dapat terdiri dari terminal maupun non-terminal.</p></li>
+            </ul>
+          </figure>
+        </div>
+
+        <div class="rules__middle">
+          <figure class="card replace-diagram reveal">
+            <figcaption class="replace-diagram__cap">Perubahan simbol oleh satu aturan produksi</figcaption>
+            <div class="replace-diagram__row">
+              <div class="replace-diagram__side">
+                <span class="replace-diagram__label">Sebelum</span>
+                <div class="chips"><span class="chip chip--nt chip--focus">S</span></div>
+              </div>
+              <div class="replace-diagram__arrow" aria-hidden="true">
+                <span class="replace-diagram__rule">S → aSb</span>
+                <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M2 12 H112" stroke="currentColor" stroke-width="2"/><path d="M104 4 L114 12 L104 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="replace-diagram__side">
+                <span class="replace-diagram__label">Sesudah</span>
+                <div class="chips"><span class="chip chip--t">a</span><span class="chip chip--nt">S</span><span class="chip chip--t">b</span></div>
+              </div>
+            </div>
+            <div class="replace-diagram__row">
+              <div class="replace-diagram__side">
+                <div class="chips"><span class="chip chip--t">a</span><span class="chip chip--nt chip--focus">S</span><span class="chip chip--t">b</span></div>
+              </div>
+              <div class="replace-diagram__arrow" aria-hidden="true">
+                <span class="replace-diagram__rule">S → ab</span>
+                <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M2 12 H112" stroke="currentColor" stroke-width="2"/><path d="M104 4 L114 12 L104 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="replace-diagram__side">
+                <div class="chips"><span class="chip chip--t">a</span><span class="chip chip--t">a</span><span class="chip chip--t">b</span><span class="chip chip--t">b</span></div>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="chip chip--nt chip--xs" aria-hidden="true"></i> Non-terminal (masih dapat diganti)</span>
+              <span><i class="chip chip--t chip--xs" aria-hidden="true"></i> Terminal (simbol akhir)</span>
+            </div>
+          </figure>
+
+          <div class="context-note reveal">
+            <p>Hal yang membedakan CFG dari grammar yang mempertimbangkan konteks adalah bagian kiri aturan produksinya hanya terdiri dari satu non-terminal. Artinya, penggantian simbol tersebut tidak mensyaratkan keberadaan simbol tertentu di sekitarnya.</p>
+            <div class="compare">
+              <div class="compare__item compare__item--yes">
+                <span class="compare__tag">Context free</span>
+                <code class="compare__form">A → α</code>
+                <span class="compare__desc">Ruas kiri: tepat satu non-terminal. A boleh diganti di posisi mana pun.</span>
+              </div>
+              <div class="compare__item">
+                <span class="compare__tag">Mempertimbangkan konteks</span>
+                <code class="compare__form">x A y → x α y</code>
+                <span class="compare__desc">A baru boleh diganti jika diapit simbol x dan y.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="process reveal">
+          <h3 class="process__title">Proses pembentukan bahasa dapat dipahami melalui beberapa tahap berikut:</h3>
+          <ol class="process__steps">
+            <li class="process__step"><span class="process__n">1</span><p>Proses dimulai dari simbol awal yang telah ditentukan.</p></li>
+            <li class="process__step"><span class="process__n">2</span><p>Simbol non-terminal dipilih untuk dikembangkan.</p></li>
+            <li class="process__step"><span class="process__n">3</span><p>Aturan produksi yang sesuai diterapkan untuk mengganti simbol tersebut.</p></li>
+            <li class="process__step"><span class="process__n">4</span><p>Proses pengembangan dilanjutkan selama masih terdapat non-terminal.</p></li>
+            <li class="process__step"><span class="process__n">5</span><p>Ketika seluruh simbol telah menjadi terminal, rangkaian yang terbentuk menjadi salah satu anggota bahasa yang dihasilkan oleh CFG.</p></li>
+          </ol>
+          <p class="process__after">Proses ini dapat dilakukan secara bertahap sampai seluruh aturan yang diperlukan menghasilkan rangkaian akhir. Setiap aturan produksi memberikan kemungkinan bentuk pengembangan yang berbeda, sehingga satu grammar dapat menghasilkan banyak rangkaian bahasa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EXAMPLES SECTION
+         ========================================================= -->
+    <section class="section examples" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">04</span> Examples of Context Free Grammar</p>
+            <h2 class="section-title" id="examples-title">See It in Action</h2>
+          </div>
+          <div class="section-head__note">
+            <p>Untuk memahami cara kerja CFG, perhatikan contoh grammar sederhana berikut.</p>
+          </div>
+        </div>
+
+        <div class="example-rules reveal">
+          <div class="example-rules__box">
+            <span class="example-rules__label">Misalkan terdapat aturan produksi:</span>
+            <div class="example-rules__list">
+              <code><span class="r-num">(1)</span> <b class="nt">S</b> → a<b class="nt">S</b>b</code>
+              <code><span class="r-num">(2)</span> <b class="nt">S</b> → ab</code>
+            </div>
+          </div>
+          <p class="example-rules__text">Pada contoh tersebut, <code class="sym nt">S</code> merupakan simbol non-terminal, sedangkan <code class="sym">a</code> dan <code class="sym">b</code> merupakan simbol terminal. Simbol <code class="sym nt">S</code> juga berperan sebagai start symbol. Dari aturan tersebut, proses pembentukan rangkaian dapat dilakukan sebagai berikut.</p>
+        </div>
+
+        <!-- Interactive derivation -->
+        <div class="deriv card reveal" id="derivation" data-deriv>
+          <div class="deriv__toolbar">
+            <span class="deriv__toolbar-label" id="deriv-target-label">Rangkaian target</span>
+            <div class="seg" role="group" aria-labelledby="deriv-target-label">
+              <button type="button" class="seg__btn" data-n="1" aria-pressed="false">ab</button>
+              <button type="button" class="seg__btn" data-n="2" aria-pressed="false">aabb</button>
+              <button type="button" class="seg__btn" data-n="3" aria-pressed="true">aaabbb</button>
+              <button type="button" class="seg__btn" data-n="4" aria-pressed="false">aaaabbbb</button>
+            </div>
+          </div>
+
+          <div class="deriv__grid">
+            <div class="deriv__stage">
+              <div class="deriv__counter"><span data-deriv-counter>Langkah 0 dari 3</span><span class="deriv__rule-badge" data-deriv-rule>Simbol awal</span></div>
+              <div class="deriv__display" data-deriv-display aria-live="polite">
+                <div class="deriv__bracket" data-deriv-bracket></div>
+                <div class="chips chips--lg" data-deriv-form><span class="chip chip--nt">S</span></div>
+              </div>
+              <div class="deriv__history" data-deriv-history aria-label="Jejak derivasi"><span class="deriv__hist-item">S</span></div>
+              <div class="deriv__controls">
+                <button type="button" class="btn btn--outline btn--sm" data-deriv-prev>
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5m0 0 4.5-4.5M5 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Sebelumnya</button>
+                <button type="button" class="btn btn--primary btn--sm" data-deriv-next>Terapkan aturan
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="btn btn--text btn--sm" data-deriv-reset>Ulangi</button>
+              </div>
+            </div>
+
+            <ol class="deriv__steps" data-deriv-steps>
+              <li class="deriv-step">
+                <span class="deriv-step__label">Tahap pertama</span>
+                <p>Mulai dari simbol awal: <code class="sym">S</code></p>
+                <p>Gunakan aturan <code class="sym">S → aSb</code>, sehingga diperoleh: <code class="sym">aSb</code></p>
+              </li>
+              <li class="deriv-step">
+                <span class="deriv-step__label">Tahap kedua</span>
+                <p>Simbol S yang masih berada di tengah dapat dikembangkan kembali menggunakan aturan yang sama: <code class="sym">a(aSb)b</code></p>
+                <p>Hasilnya dapat ditulis menjadi: <code class="sym">aaSbb</code></p>
+              </li>
+              <li class="deriv-step">
+                <span class="deriv-step__label">Tahap ketiga</span>
+                <p>Gunakan aturan <code class="sym">S → ab</code> untuk mengganti simbol S yang tersisa: <code class="sym">aa(ab)bb</code></p>
+                <p>Sehingga menghasilkan: <code class="sym">aaabbb</code></p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lang-grid">
+          <div class="lang-ladder card reveal">
+            <h3 class="lang-ladder__title">Dengan aturan tersebut, CFG dapat membentuk beberapa rangkaian, seperti:</h3>
+            <ul class="ladder">
+              <li class="ladder__row">
+                <span class="ladder__n">n = 1</span>
+                <div class="ladder__svg"><svg viewBox="-2 0 80 70" style="--w:80" role="img" aria-label="ab: 1 simbol a dipasangkan dengan 1 simbol b"><path d="M17 32 C 17 -3, 59 -3, 59 32" class="arc"/><rect x="0" y="34" width="34" height="34" rx="8" class="cell cell--a"/><text x="17" y="57" class="cell-t cell-t--a">a</text><rect x="42" y="34" width="34" height="34" rx="8" class="cell cell--b"/><text x="59" y="57" class="cell-t cell-t--b">b</text></svg></div>
+                <code class="ladder__str">ab</code>
+              </li>
+              <li class="ladder__row">
+                <span class="ladder__n">n = 2</span>
+                <div class="ladder__svg"><svg viewBox="-2 0 164 84" style="--w:164" role="img" aria-label="aabb: 2 simbol a dipasangkan dengan 2 simbol b"><path d="M17 46 C 17 -6.5, 143 -6.5, 143 46" class="arc"/><path d="M59 46 C 59 11, 101 11, 101 46" class="arc"/><rect x="0" y="48" width="34" height="34" rx="8" class="cell cell--a"/><text x="17" y="71" class="cell-t cell-t--a">a</text><rect x="42" y="48" width="34" height="34" rx="8" class="cell cell--a"/><text x="59" y="71" class="cell-t cell-t--a">a</text><rect x="84" y="48" width="34" height="34" rx="8" class="cell cell--b"/><text x="101" y="71" class="cell-t cell-t--b">b</text><rect x="126" y="48" width="34" height="34" rx="8" class="cell cell--b"/><text x="143" y="71" class="cell-t cell-t--b">b</text></svg></div>
+                <code class="ladder__str">aabb</code>
+              </li>
+              <li class="ladder__row">
+                <span class="ladder__n">n = 3</span>
+                <div class="ladder__svg"><svg viewBox="-2 0 248 98" style="--w:248" role="img" aria-label="aaabbb: 3 simbol a dipasangkan dengan 3 simbol b"><path d="M17 60 C 17 -10, 227 -10, 227 60" class="arc"/><path d="M59 60 C 59 7.5, 185 7.5, 185 60" class="arc"/><path d="M101 60 C 101 25, 143 25, 143 60" class="arc"/><rect x="0" y="62" width="34" height="34" rx="8" class="cell cell--a"/><text x="17" y="85" class="cell-t cell-t--a">a</text><rect x="42" y="62" width="34" height="34" rx="8" class="cell cell--a"/><text x="59" y="85" class="cell-t cell-t--a">a</text><rect x="84" y="62" width="34" height="34" rx="8" class="cell cell--a"/><text x="101" y="85" class="cell-t cell-t--a">a</text><rect x="126" y="62" width="34" height="34" rx="8" class="cell cell--b"/><text x="143" y="85" class="cell-t cell-t--b">b</text><rect x="168" y="62" width="34" height="34" rx="8" class="cell cell--b"/><text x="185" y="85" class="cell-t cell-t--b">b</text><rect x="210" y="62" width="34" height="34" rx="8" class="cell cell--b"/><text x="227" y="85" class="cell-t cell-t--b">b</text></svg></div>
+                <code class="ladder__str">aaabbb</code>
+              </li>
+              <li class="ladder__row">
+                <span class="ladder__n">n = 4</span>
+                <div class="ladder__svg"><svg viewBox="-2 0 332 112" style="--w:332" role="img" aria-label="aaaabbbb: 4 simbol a dipasangkan dengan 4 simbol b"><path d="M17 74 C 17 -13.5, 311 -13.5, 311 74" class="arc"/><path d="M59 74 C 59 4, 269 4, 269 74" class="arc"/><path d="M101 74 C 101 21.5, 227 21.5, 227 74" class="arc"/><path d="M143 74 C 143 39, 185 39, 185 74" class="arc"/><rect x="0" y="76" width="34" height="34" rx="8" class="cell cell--a"/><text x="17" y="99" class="cell-t cell-t--a">a</text><rect x="42" y="76" width="34" height="34" rx="8" class="cell cell--a"/><text x="59" y="99" class="cell-t cell-t--a">a</text><rect x="84" y="76" width="34" height="34" rx="8" class="cell cell--a"/><text x="101" y="99" class="cell-t cell-t--a">a</text><rect x="126" y="76" width="34" height="34" rx="8" class="cell cell--a"/><text x="143" y="99" class="cell-t cell-t--a">a</text><rect x="168" y="76" width="34" height="34" rx="8" class="cell cell--b"/><text x="185" y="99" class="cell-t cell-t--b">b</text><rect x="210" y="76" width="34" height="34" rx="8" class="cell cell--b"/><text x="227" y="99" class="cell-t cell-t--b">b</text><rect x="252" y="76" width="34" height="34" rx="8" class="cell cell--b"/><text x="269" y="99" class="cell-t cell-t--b">b</text><rect x="294" y="76" width="34" height="34" rx="8" class="cell cell--b"/><text x="311" y="99" class="cell-t cell-t--b">b</text></svg></div>
+                <code class="ladder__str">aaaabbbb</code>
+              </li>
+            </ul>
+            <p class="lang-ladder__note">Garis lengkung memasangkan setiap <code class="sym">a</code> dengan satu <code class="sym">b</code>: pasangan terluar dibentuk lebih dulu oleh aturan <code class="sym">S → aSb</code>, pasangan terdalam oleh <code class="sym">S → ab</code>.</p>
+          </div>
+
+          <div class="lang-def reveal">
+            <p>Dari contoh tersebut, terlihat bahwa setiap rangkaian memiliki jumlah simbol a dan b yang sama, dengan seluruh simbol a berada sebelum simbol b.</p>
+            <p>Bahasa yang dihasilkan dapat dinyatakan sebagai:</p>
+            <div class="lang-def__formula">L = { a<sup>n</sup>b<sup>n</sup> | n ≥ 1 }</div>
+            <p>Artinya, bahasa tersebut terdiri dari rangkaian yang memiliki jumlah a dan b sama, dengan jumlah minimal satu. Contoh ini memperlihatkan bagaimana CFG dapat membentuk pola berulang melalui aturan produksi yang sederhana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. MACHINE LOGIC SECTION
+         ========================================================= -->
+    <section class="section machine" id="machine" aria-labelledby="machine-title">
+      <div class="machine__pattern" aria-hidden="true"></div>
+      <div class="container">
+        <div class="machine__head reveal">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num">05</span> Machine Logic: Pushdown Automata</p>
+          <h2 class="section-title section-title--light" id="machine-title">Behind the Grammar: <span>Pushdown Automata</span></h2>
+        </div>
+
+        <div class="machine__lead reveal">
+          <p>CFG tidak hanya dapat digunakan untuk membentuk bahasa, tetapi juga memiliki hubungan dengan model mesin yang bertugas mengenali bahasa tersebut. Salah satu model mesin yang berkaitan langsung dengan CFG adalah Pushdown Automata (PDA).</p>
+          <p>PDA merupakan pengembangan dari Finite Automata yang dilengkapi dengan memori tambahan berupa stack. Stack adalah tempat penyimpanan data yang bekerja menggunakan prinsip Last In, First Out (LIFO). Artinya, data yang terakhir dimasukkan akan menjadi data pertama yang dikeluarkan.</p>
+          <p>Keberadaan stack membuat PDA mampu mengenali pola yang membutuhkan pencatatan atau penghitungan simbol, seperti rangkaian dengan jumlah simbol yang saling berkaitan. Kemampuan ini tidak dimiliki oleh Finite Automata biasa yang hanya memiliki jumlah state terbatas tanpa memori tambahan seperti stack.</p>
+        </div>
+
+        <div class="machine__parts">
+          <!-- 5.1 -->
+          <article class="machine-part reveal" id="what-is-pda" aria-labelledby="pda-what-title">
+            <span class="machine-part__tag">5.1</span>
+            <h3 class="machine-part__title" id="pda-what-title">What Is PDA?</h3>
+            <p>Pushdown Automata merupakan model komputasi yang digunakan untuk mengenali bahasa bebas konteks atau Context Free Language. PDA memiliki kemampuan seperti Finite Automata, tetapi dilengkapi dengan memori tambahan berupa stack. Memori ini memungkinkan mesin menyimpan informasi sementara selama proses membaca rangkaian simbol.</p>
+            <p>Stack bekerja menggunakan prinsip Last In, First Out (LIFO), yaitu data yang terakhir dimasukkan akan menjadi data pertama yang dikeluarkan. Dengan mekanisme tersebut, PDA dapat mengenali pola bahasa yang membutuhkan pencocokan simbol atau struktur bertingkat.</p>
+            <div class="fa-vs-pda" aria-label="Perbandingan Finite Automata dan PDA">
+              <div class="fa-vs-pda__item"><span>Finite Automata</span><b>state terbatas</b></div>
+              <span class="fa-vs-pda__plus" aria-hidden="true">+</span>
+              <div class="fa-vs-pda__item fa-vs-pda__item--hl"><span>Memori tambahan</span><b>stack (LIFO)</b></div>
+              <span class="fa-vs-pda__plus" aria-hidden="true">=</span>
+              <div class="fa-vs-pda__item fa-vs-pda__item--result"><span>Model mesin</span><b>Pushdown Automata</b></div>
+            </div>
+          </article>
+
+          <!-- 5.2 -->
+          <article class="machine-part reveal" id="how-pda-works" aria-labelledby="pda-how-title">
+            <span class="machine-part__tag">5.2</span>
+            <h3 class="machine-part__title" id="pda-how-title">How Does PDA Work?</h3>
+            <p>PDA bekerja dengan membaca rangkaian input secara bertahap sambil memperhatikan kondisi state dan isi stack. Setiap simbol yang dibaca akan diproses berdasarkan aturan transisi yang menentukan tindakan selanjutnya.</p>
+            <p>PDA dapat melakukan tiga tindakan utama terhadap stack, yaitu memasukkan simbol (<em>push</em>), mengeluarkan simbol teratas (<em>pop</em>), atau mempertahankan isi stack. Seluruh tindakan tersebut membantu mesin mengingat informasi yang diperlukan untuk memeriksa pola bahasa.</p>
+            <div class="stack-actions" aria-label="Tiga tindakan PDA terhadap stack">
+              <div class="stack-action"><span class="stack-action__icon" aria-hidden="true">↓</span><b>Push</b><span>memasukkan simbol</span></div>
+              <div class="stack-action"><span class="stack-action__icon" aria-hidden="true">↑</span><b>Pop</b><span>mengeluarkan simbol teratas</span></div>
+              <div class="stack-action"><span class="stack-action__icon" aria-hidden="true">=</span><b>Tetap</b><span>mempertahankan isi stack</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PDA anatomy diagram -->
+        <div class="pda-anatomy">
+          <figure class="pda-diagram reveal" aria-labelledby="pda-diagram-cap">
+            <svg viewBox="0 0 560 330" role="img" aria-labelledby="pda-diagram-cap">
+              <defs>
+                <marker id="pda-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#B8D0E2"/></marker>
+              </defs>
+              <!-- input tape -->
+              <text x="30" y="34" fill="#B8D0E2" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="1.5">1 · INPUT</text>
+              <g font-family="JetBrains Mono, monospace" font-size="20" text-anchor="middle">
+                <rect x="30" y="48" width="48" height="48" fill="rgba(255,255,255,.08)" stroke="#B8D0E2"/><text x="54" y="79" fill="#fff">a</text>
+                <rect x="78" y="48" width="48" height="48" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2"/><text x="102" y="79" fill="#fff" font-weight="700">a</text>
+                <rect x="126" y="48" width="48" height="48" fill="rgba(255,255,255,.08)" stroke="#B8D0E2"/><text x="150" y="79" fill="#fff">b</text>
+                <rect x="174" y="48" width="48" height="48" fill="rgba(255,255,255,.08)" stroke="#B8D0E2"/><text x="198" y="79" fill="#fff">b</text>
+              </g>
+              <path d="M102 104 V150" stroke="#B8D0E2" stroke-width="1.6" marker-end="url(#pda-arr)"/>
+              <text x="112" y="132" fill="#B8D0E2" font-family="Inter, sans-serif" font-size="12">head membaca</text>
+              <!-- finite control -->
+              <text x="30" y="178" fill="#B8D0E2" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="1.5">2 · FINITE CONTROL</text>
+              <rect x="30" y="190" width="230" height="110" rx="16" fill="rgba(255,255,255,.06)" stroke="#B8D0E2"/>
+              <g font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">
+                <circle cx="80" cy="245" r="24" fill="#fff"/><text x="80" y="250" fill="#292D78" font-weight="700">q0</text>
+                <circle cx="168" cy="245" r="24" fill="none" stroke="#fff" stroke-width="1.5"/><text x="168" y="250" fill="#fff">q1</text>
+                <circle cx="230" cy="245" r="14" fill="none" stroke="#B8D0E2" stroke-width="1.5"/><circle cx="230" cy="245" r="9" fill="none" stroke="#B8D0E2" stroke-width="1.2"/>
+              </g>
+              <path d="M106 245 H140" stroke="#fff" stroke-width="1.5" marker-end="url(#pda-arr)"/>
+              <path d="M194 245 H212" stroke="#fff" stroke-width="1.5" marker-end="url(#pda-arr)"/>
+              <!-- transition rules -->
+              <text x="300" y="34" fill="#B8D0E2" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="1.5">4 · TRANSITION RULES</text>
+              <rect x="300" y="48" width="230" height="64" rx="12" fill="rgba(255,255,255,.06)" stroke="#B8D0E2" stroke-dasharray="4 4"/>
+              <text x="415" y="76" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="13">(state, input, top)</text>
+              <text x="415" y="98" text-anchor="middle" fill="#B8D0E2" font-family="JetBrains Mono, monospace" font-size="13">→ (state baru, aksi stack)</text>
+              <path d="M300 112 C 280 150, 270 170, 262 200" stroke="#B8D0E2" stroke-width="1.4" fill="none" stroke-dasharray="4 4" marker-end="url(#pda-arr)"/>
+              <!-- stack -->
+              <text x="400" y="178" fill="#B8D0E2" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="1.5">3 · STACK</text>
+              <g font-family="JetBrains Mono, monospace" font-size="18" text-anchor="middle">
+                <rect x="410" y="196" width="80" height="34" rx="6" fill="#fff"/><text x="450" y="219" fill="#292D78" font-weight="700">X</text>
+                <rect x="410" y="232" width="80" height="34" rx="6" fill="rgba(255,255,255,.18)" stroke="#B8D0E2"/><text x="450" y="255" fill="#fff">X</text>
+                <rect x="410" y="268" width="80" height="34" rx="6" fill="rgba(255,255,255,.06)" stroke="#B8D0E2"/><text x="450" y="291" fill="#B8D0E2">Z</text>
+              </g>
+              <path d="M404 190 V306 H496 V190" fill="none" stroke="#B8D0E2" stroke-width="1.5"/>
+              <path d="M262 232 H396" stroke="#fff" stroke-width="1.5" marker-end="url(#pda-arr)"/>
+              <path d="M396 262 H262" stroke="#B8D0E2" stroke-width="1.5" marker-end="url(#pda-arr)"/>
+              <text x="330" y="224" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="12">push / pop</text>
+              <text x="330" y="282" text-anchor="middle" fill="#B8D0E2" font-family="Inter, sans-serif" font-size="12">baca top</text>
+            </svg>
+            <figcaption id="pda-diagram-cap">Anatomi PDA: input dibaca satu per satu, finite control menentukan state, stack menyimpan simbol sementara, dan aturan transisi menghubungkan semuanya.</figcaption>
+          </figure>
+
+          <div class="pda-components reveal">
+            <h3 class="pda-components__title">Komponen Utama Pushdown Automata</h3>
+            <p>PDA memiliki beberapa komponen yang saling berhubungan dalam proses pengenalan bahasa, yaitu:</p>
+            <ol class="pda-list">
+              <li><span class="pda-list__n">1</span><div><b>Input</b><p>Merupakan rangkaian simbol yang akan dibaca dan diperiksa oleh mesin.</p></div></li>
+              <li><span class="pda-list__n">2</span><div><b>Finite Control</b><p>Merupakan bagian yang mengatur keadaan atau state mesin berdasarkan simbol yang sedang dibaca dan kondisi stack.</p></div></li>
+              <li><span class="pda-list__n">3</span><div><b>Stack</b><p>Merupakan memori tambahan untuk menyimpan simbol sementara selama proses berlangsung.</p></div></li>
+              <li><span class="pda-list__n">4</span><div><b>Transition Rules</b><p>Merupakan aturan yang menentukan perubahan state, perpindahan posisi pembacaan input, serta tindakan terhadap isi stack.</p></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Illustration a^n b^n -->
+        <div class="pda-example reveal">
+          <div class="pda-example__text">
+            <h3 class="pda-example__title">Ilustrasi: pola a<sup>n</sup>b<sup>n</sup></h3>
+            <p>Sebagai ilustrasi, perhatikan bahasa dengan pola a<sup>n</sup>b<sup>n</sup>. Ketika membaca simbol a, mesin dapat memasukkan penanda ke dalam stack. Setelah menemukan simbol b, mesin mulai mengeluarkan penanda tersebut satu per satu. Jika seluruh simbol dapat dipasangkan dan kondisi penerimaan terpenuhi, rangkaian tersebut dapat diterima oleh mesin.</p>
+          </div>
+          <div class="verdict-cards">
+            <div class="verdict-card verdict-card--ok">
+              <span class="verdict-card__str">aabb</span>
+              <span class="verdict-card__badge">Diterima</span>
+              <p>Contohnya, rangkaian aabb memiliki dua simbol a dan dua simbol b. Mesin dapat menyimpan dua penanda ketika membaca bagian a, kemudian mengeluarkannya ketika membaca bagian b. Jika proses selesai dengan kondisi yang sesuai, rangkaian tersebut diterima.</p>
+            </div>
+            <div class="verdict-card verdict-card--no">
+              <span class="verdict-card__str">aabbb</span>
+              <span class="verdict-card__badge">Ditolak</span>
+              <p>Sebaliknya, rangkaian aabbb memiliki jumlah simbol yang tidak seimbang. Proses pencocokan tidak dapat diselesaikan sesuai aturan, sehingga rangkaian tersebut ditolak.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive stack lab -->
+        <div class="lab reveal" id="stack-lab">
+          <div class="lab__head">
+            <div>
+              <h3 class="lab__title">Stack Lab</h3>
+              <p class="lab__sub">Coba sendiri konsep PUSH dan POP, lalu lihat bagaimana PDA memakai stack untuk memeriksa pola a<sup>n</sup>b<sup>n</sup>.</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Mode Stack Lab">
+              <button type="button" class="tabs__btn" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="true">PUSH &amp; POP</button>
+              <button type="button" class="tabs__btn" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" tabindex="-1">Kenali a<sup>n</sup>b<sup>n</sup></button>
+            </div>
+          </div>
+
+          <!-- Panel 1: playground -->
+          <div class="lab__panel" role="tabpanel" id="panel-play" aria-labelledby="tab-play" tabindex="0">
+            <div class="play">
+              <div class="play__controls">
+                <p class="play__label" id="sym-label">Simbol yang akan di-push</p>
+                <div class="seg seg--dark" role="group" aria-labelledby="sym-label" data-play-symbols>
+                  <button type="button" class="seg__btn" data-sym="X" aria-pressed="true">X</button>
+                  <button type="button" class="seg__btn" data-sym="a" aria-pressed="false">a</button>
+                  <button type="button" class="seg__btn" data-sym="b" aria-pressed="false">b</button>
+                </div>
+                <div class="play__buttons">
+                  <button type="button" class="btn btn--light btn--op" data-play-push>
+                    <span aria-hidden="true">↓</span> PUSH</button>
+                  <button type="button" class="btn btn--ghost btn--op" data-play-pop>
+                    <span aria-hidden="true">↑</span> POP</button>
+                  <button type="button" class="btn btn--text-light btn--sm" data-play-clear>Kosongkan</button>
+                </div>
+                <dl class="play__stats">
+                  <div><dt>Top</dt><dd data-play-top>—</dd></div>
+                  <div><dt>Isi</dt><dd data-play-size>0 / 8</dd></div>
+                </dl>
+                <p class="play__msg" data-play-msg aria-live="polite">Stack masih kosong. Tekan PUSH untuk memasukkan simbol.</p>
+                <p class="play__hint">LIFO: simbol yang terakhir di-push selalu berada di atas, sehingga menjadi simbol pertama yang keluar saat POP.</p>
+              </div>
+              <div class="stack-view" aria-label="Isi stack">
+                <span class="stack-view__cap">top</span>
+                <div class="stack-view__well" data-play-stack>
+                  <span class="stack-view__empty">kosong</span>
+                </div>
+                <span class="stack-view__cap stack-view__cap--bottom">bottom</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: simulator -->
+          <div class="lab__panel" role="tabpanel" id="panel-sim" aria-labelledby="tab-sim" tabindex="0" hidden>
+            <div class="sim" data-sim>
+              <div class="sim__input">
+                <p class="play__label" id="preset-label">Pilih rangkaian input</p>
+                <div class="sim__presets" role="group" aria-labelledby="preset-label">
+                  <button type="button" class="pill" data-preset="ab">ab</button>
+                  <button type="button" class="pill is-active" data-preset="aabb">aabb</button>
+                  <button type="button" class="pill" data-preset="aaabbb">aaabbb</button>
+                  <button type="button" class="pill" data-preset="aabbb">aabbb</button>
+                  <button type="button" class="pill" data-preset="aaabb">aaabb</button>
+                  <button type="button" class="pill" data-preset="abab">abab</button>
+                </div>
+                <form class="sim__custom" data-sim-form novalidate>
+                  <label for="sim-input" class="sr-only">Rangkaian input sendiri (hanya a dan b)</label>
+                  <input id="sim-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="12" placeholder="atau ketik sendiri, mis. aaabbb">
+                  <button type="submit" class="btn btn--light btn--sm">Muat</button>
+                </form>
+                <p class="sim__error" data-sim-error aria-live="polite"></p>
+              </div>
+
+              <div class="tape" data-sim-tape aria-label="Pita input"></div>
+
+              <div class="sim__grid">
+                <div class="sim__info">
+                  <div class="sim__status">
+                    <div><span class="sim__k">State</span><span class="sim__v" data-sim-state>q0</span></div>
+                    <div><span class="sim__k">Dibaca</span><span class="sim__v" data-sim-read>—</span></div>
+                    <div><span class="sim__k">Aksi stack</span><span class="sim__v" data-sim-action>—</span></div>
+                  </div>
+                  <p class="sim__msg" data-sim-msg aria-live="polite">Tekan “Langkah” untuk membaca simbol pertama.</p>
+                  <div class="sim__controls">
+                    <button type="button" class="btn btn--light btn--sm" data-sim-step>Langkah
+                      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-sim-run aria-pressed="false">Jalankan otomatis</button>
+                    <button type="button" class="btn btn--text-light btn--sm" data-sim-reset>Reset</button>
+                  </div>
+                  <details class="sim__rules">
+                    <summary>Aturan transisi yang dipakai demo ini</summary>
+                    <table class="rules-table">
+                      <thead><tr><th scope="col">State</th><th scope="col">Input</th><th scope="col">Top</th><th scope="col">Hasil</th></tr></thead>
+                      <tbody>
+                        <tr data-rule="r1"><td>q0</td><td>a</td><td>Z atau X</td><td>tetap q0, push X</td></tr>
+                        <tr data-rule="r2"><td>q0</td><td>b</td><td>X</td><td>pindah ke q1, pop X</td></tr>
+                        <tr data-rule="r3"><td>q1</td><td>b</td><td>X</td><td>tetap q1, pop X</td></tr>
+                        <tr data-rule="r4"><td>q1</td><td>input habis</td><td>Z</td><td>diterima</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="sim__rules-note">Z adalah penanda dasar stack. Jika tidak ada aturan yang cocok, rangkaian ditolak.</p>
+                  </details>
+                </div>
+                <div class="stack-view stack-view--sim" aria-label="Isi stack PDA">
+                  <span class="stack-view__cap">top</span>
+                  <div class="stack-view__well" data-sim-stack></div>
+                  <span class="stack-view__cap stack-view__cap--bottom">bottom</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. RELATIONSHIP SECTION
+         ========================================================= -->
+    <section class="section relation" id="relationship" aria-labelledby="relation-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">06</span> Relationship Between CFG and PDA</p>
+            <h2 class="section-title" id="relation-title">Grammar Meets Automata</h2>
+          </div>
+          <p class="section-head__note">CFG dan PDA memiliki hubungan yang sangat erat dalam Teori Bahasa Formal dan Automata. Keduanya merupakan dua pendekatan berbeda untuk menjelaskan bahasa yang sama.</p>
+        </div>
+
+        <div class="bridge reveal" aria-label="Diagram hubungan CFG, Context Free Language, dan PDA">
+          <div class="bridge__col bridge__col--cfg">
+            <span class="bridge__kicker">Pembentukan bahasa</span>
+            <h3 class="bridge__title">Context Free Grammar</h3>
+            <p>CFG berfokus pada proses pembentukan bahasa melalui aturan produksi.</p>
+            <dl class="bridge__facts">
+              <div><dt>Alat utama</dt><dd>Production Rules</dd></div>
+              <div><dt>Arah proses</dt><dd>Dari simbol awal menuju rangkaian simbol</dd></div>
+              <div><dt>Contoh</dt><dd><code>S → aSb, S → ab</code></dd></div>
+            </dl>
+          </div>
+
+          <div class="bridge__link bridge__link--left" aria-hidden="true"><span>menghasilkan</span></div>
+
+          <div class="bridge__core">
+            <span class="bridge__core-kicker">Kelas bahasa yang sama</span>
+            <strong>Context Free Language</strong>
+            <code>L = { a<sup>n</sup>b<sup>n</sup> | n ≥ 1 }</code>
+          </div>
+
+          <div class="bridge__link bridge__link--right" aria-hidden="true"><span>mengenali</span></div>
+
+          <div class="bridge__col bridge__col--pda">
+            <span class="bridge__kicker">Pengenalan bahasa</span>
+            <h3 class="bridge__title">Pushdown Automata</h3>
+            <p>PDA berfokus pada proses pengenalan bahasa menggunakan mekanisme komputasi dan stack.</p>
+            <dl class="bridge__facts">
+              <div><dt>Alat utama</dt><dd>Stack</dd></div>
+              <div><dt>Arah proses</dt><dd>Dari rangkaian input menuju keputusan diterima atau ditolak</dd></div>
+              <div><dt>Contoh</dt><dd><code>push X untuk a, pop X untuk b</code></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="relation__text">
+          <p class="reveal">CFG dan PDA memiliki hubungan yang sangat erat dalam Teori Bahasa Formal dan Automata. Keduanya merupakan dua pendekatan berbeda untuk menjelaskan bahasa yang sama. CFG berfokus pada proses pembentukan bahasa melalui aturan produksi, sedangkan PDA berfokus pada proses pengenalan bahasa menggunakan mekanisme komputasi dan stack.</p>
+          <p class="reveal">Secara teori, suatu bahasa merupakan Context Free Language jika bahasa tersebut dapat dihasilkan oleh CFG. Bahasa yang sama juga dapat dikenali oleh suatu PDA. Dengan demikian, CFG dan PDA memiliki kemampuan yang setara dalam mendefinisikan kelas bahasa bebas konteks.</p>
+          <p class="reveal">Perbedaan keduanya terletak pada cara kerja. CFG menghasilkan rangkaian simbol melalui proses pengembangan dari simbol awal, sedangkan PDA membaca rangkaian simbol yang diberikan dan menentukan apakah rangkaian tersebut termasuk dalam bahasa yang dikenali.</p>
+          <p class="reveal relation__quote">Hubungan ini menunjukkan bahwa konsep grammar dan automata saling melengkapi. Grammar menjelaskan struktur bahasa, sementara automata memberikan model komputasi untuk mengenali struktur tersebut.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. APPLICATION SECTION
+         ========================================================= -->
+    <section class="section apps" id="applications" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="apps__banner reveal">
+          <svg class="apps__banner-art" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bannerGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#292D78"/><stop offset=".6" stop-color="#48539A"/><stop offset="1" stop-color="#7f93c4"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="320" fill="url(#bannerGrad)"/>
+            <g fill="none" stroke="#B8D0E2" stroke-opacity=".35" stroke-width="1.4">
+              <circle cx="980" cy="160" r="120"/><circle cx="980" cy="160" r="80"/><circle cx="980" cy="160" r="40"/>
+              <path d="M620 260 L760 120 L900 260 Z"/>
+              <path d="M700 60 H860 M700 80 H820 M700 100 H880"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" fill="#E5EDF3" fill-opacity=".28" font-size="22">
+              <text x="640" y="54">expr → expr + term</text>
+              <text x="760" y="300">term → ( expr )</text>
+              <text x="1040" y="70">S → aSb</text>
+              <text x="1060" y="290">⇒ aabb</text>
+            </g>
+          </svg>
+          <div class="apps__banner-copy">
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">07</span> Utilization of Formal Language and Automata Theory</p>
+            <h2 class="section-title section-title--light" id="apps-title">Where Do We Use It?</h2>
+          </div>
+        </div>
+
+        <div class="apps__grid">
+          <div class="apps__intro reveal">
+            <p>Pengetahuan mengenai Teori Bahasa Formal dan Automata memiliki berbagai penerapan dalam bidang teknologi informasi. Konsep-konsep yang dipelajari tidak hanya digunakan dalam pembahasan teori, tetapi juga menjadi dasar dalam pengembangan perangkat lunak dan sistem komputasi.</p>
+          </div>
+
+          <article class="card app-card reveal">
+            <span class="app-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="app-card__num">7.1</span>
+            <h3 class="app-card__title">Compiler Development</h3>
+            <p class="app-card__id">Pengembangan Compiler</p>
+            <p>Dalam proses pembuatan compiler, grammar digunakan untuk mendefinisikan aturan sintaks bahasa pemrograman. Struktur kode yang ditulis oleh programmer akan dianalisis untuk memastikan bahwa susunannya sesuai dengan aturan bahasa tersebut. CFG berperan dalam menggambarkan struktur sintaks yang memiliki pola bertingkat, seperti ekspresi matematika dan blok perintah.</p>
+          </article>
+
+          <article class="card app-card app-card--tint reveal">
+            <span class="app-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="4.5" fill="currentColor"/><circle cx="11" cy="25" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="37" cy="25" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="31" cy="40" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="43" cy="40" r="3" fill="currentColor"/><path d="M21 12.5 13.5 21.5M27 12.5l7.5 9M35 29l-3 7M39 29l3 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="app-card__num">7.2</span>
+            <h3 class="app-card__title">Syntax Analysis</h3>
+            <p class="app-card__id">Analisis Sintaks Program</p>
+            <p>CFG dapat digunakan untuk membantu proses parsing, yaitu proses menganalisis struktur suatu rangkaian simbol berdasarkan aturan grammar. Melalui proses ini, sistem dapat memeriksa apakah susunan kode memiliki struktur yang sesuai dengan aturan bahasa pemrograman.</p>
+          </article>
+
+          <article class="card app-card app-card--tint reveal">
+            <span class="app-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M13 10c-4 4-6 9-6 14s2 10 6 14M35 10c4 4 6 9 6 14s-2 10-6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 19h16M16 25h11M16 31h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="app-card__num">7.3</span>
+            <h3 class="app-card__title">Language Processing</h3>
+            <p class="app-card__id">Pemrosesan Bahasa dan Ekspresi</p>
+            <p>Konsep grammar juga dapat digunakan dalam pengolahan struktur kalimat, ekspresi matematika, serta bentuk bahasa formal lainnya. Aturan grammar membantu sistem mengenali hubungan antarbagian dalam suatu rangkaian sehingga strukturnya dapat dianalisis secara sistematis.</p>
+          </article>
+
+          <article class="card app-card reveal">
+            <span class="app-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="6" y="8" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="28" y="19" width="14" height="10" rx="2.5" fill="currentColor"/><rect x="6" y="30" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 13h4a4 4 0 0 1 4 4v7M20 35h4a4 4 0 0 0 4-4v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="app-card__num">7.4</span>
+            <h3 class="app-card__title">Rule-Based Systems</h3>
+            <p class="app-card__id">Pengembangan Sistem Berbasis Aturan</p>
+            <p>Teori bahasa formal membantu pengembang memahami bagaimana suatu sistem dapat menerima, memproses, dan mengenali pola input. Prinsip ini berguna ketika membangun sistem yang memiliki format perintah atau struktur masukan tertentu.</p>
+          </article>
+
+          <article class="card app-card app-card--wide reveal">
+            <span class="app-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 6 42 38H6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="21" y="24" width="6" height="6" fill="currentColor"/></svg>
+            </span>
+            <span class="app-card__num">7.5</span>
+            <h3 class="app-card__title">Computer Science Foundations</h3>
+            <p class="app-card__id">Dasar Pembelajaran Ilmu Komputer Teoretis</p>
+            <p>Selain penerapan praktis, Teori Bahasa Formal dan Automata juga menjadi dasar untuk mempelajari kemampuan dan batasan komputasi. Melalui konsep grammar dan automata, mahasiswa dapat memahami bagaimana suatu bahasa dibentuk, bagaimana mesin mengenalinya, serta jenis persoalan yang dapat diselesaikan oleh model komputasi tertentu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. CLOSING SECTION
+         ========================================================= -->
+    <section class="section closing" id="closing" aria-labelledby="closing-title">
+      <div class="closing__art" aria-hidden="true">
+        <span>S</span><span>→</span><span>a</span><span>S</span><span>b</span>
+      </div>
+      <div class="container closing__inner">
+        <p class="eyebrow eyebrow--light">Kesimpulan</p>
+        <h2 class="closing__title" id="closing-title">Understanding the rules behind every language.</h2>
+        <div class="closing__grid">
+          <div class="closing__card reveal">
+            <span class="closing__label">Context Free Grammar</span>
+            <p>Context Free Grammar merupakan sistem formal yang digunakan untuk membentuk bahasa melalui aturan produksi yang tidak bergantung pada konteks simbol di sekitarnya. CFG memiliki empat komponen utama, yaitu terminal, non-terminal, aturan produksi, dan simbol awal. Melalui komponen tersebut, CFG dapat menghasilkan rangkaian simbol dengan struktur tertentu, termasuk pola yang memiliki pengulangan dan hubungan antarbagian.</p>
+          </div>
+          <div class="closing__card reveal">
+            <span class="closing__label">Pushdown Automata</span>
+            <p>CFG juga memiliki hubungan erat dengan Pushdown Automata, yaitu model mesin yang menggunakan stack sebagai memori tambahan untuk mengenali bahasa bebas konteks. Keduanya memiliki kemampuan yang setara dalam mendefinisikan kelas bahasa bebas konteks, tetapi menggunakan pendekatan yang berbeda. Pemahaman mengenai CFG dan PDA menjadi salah satu dasar penting dalam mempelajari Teori Bahasa Formal dan Automata serta penerapannya dalam pengembangan compiler, analisis sintaks, dan berbagai sistem komputasi.</p>
+          </div>
+        </div>
+        <a class="btn btn--light" href="#home">Kembali ke awal
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 16V5m0 0L5.5 9.5M10 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       11. FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="footer__logo">CFG</a>
+        <p class="footer__name">Context Free Grammar</p>
+        <p class="footer__course">Formal Language and Automata Theory</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Navigasi footer">
+        <h2 class="footer__heading">Navigation</h2>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#concepts">Core Concepts</a></li>
+          <li><a href="#production-rules">Production Rules</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#machine">Machine Logic</a></li>
+          <li><a href="#relationship">Grammar Meets Automata</a></li>
+          <li><a href="#applications">Applications</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <p> Context Free Grammar · Fanny Pricilia Novianti Fahrul</p>
+      <a href="#home" class="footer__top-link">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Kembali ke atas" data-to-top>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 16V5m0 0L5.5 9.5M10 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
